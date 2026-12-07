@@ -45,7 +45,7 @@ p{margin:0}
 /* top bar + header */
 .topbar{background:var(--ink);color:#d9cfc4;font-size:13px}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;gap:16px}
-.topbar a{color:#fff}
+.topbar a{color:#fff;white-space:nowrap}
 .topbar .tb-left{display:flex;gap:22px;align-items:center;overflow:hidden;white-space:nowrap}
 .topbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ccf7a;margin-right:6px}
 .hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
