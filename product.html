@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Product | Ecofire (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+<div class="wrap">
+  <div class="crumbs" id="crumbs" style="padding-top:28px"></div>
+  <div class="pdp">
+    <div class="gallery"><div class="main"><img id="pimg" alt=""></div></div>
+    <div>
+      <span class="br" id="pbrand"></span>
+      <h1 id="pname"></h1>
+      <div class="price" id="pprice"></div>
+      <p class="note">Incl. VAT. Delivery and installation quoted separately.</p>
+      <div class="buy">
+        <button class="btn btn-dark" id="bcart">Add to cart</button>
+        <button class="btn btn-ember" id="bquote">Get a quote with installation</button>
+      </div>
+      <div class="call-line">Questions? <a href="tel:+27105001624">Call 010 500 1624</a> or <a href="showroom.html">see it in the showroom</a></div>
+      <div class="finance"><span style="color:var(--ember-2)" id="ficon"></span><span><b>Financing available.</b> Spread the cost with flexible monthly payments. Ask us when you request your quote.</span></div>
+      <ul class="ticks" id="ticks"></ul>
+      <div class="acc">
+        <details open><summary>Overview</summary><p id="desc"></p></details>
+        <details><summary>Installation</summary><p>Our installation team handles flueing, hearths and compliance. Tell us about your space in the quote form and we’ll include installation and labour in your quote.</p></details>
+        <details><summary>Sizing &amp; drawings</summary><p>Technical drawings and sizing are available for every model. Please contact us before using them, so we can check the right model and clearances for your room.</p></details>
+        <details><summary>Delivery &amp; collection</summary><p>Collect from our Fourways Crossing showroom or have it delivered. Delivery is quoted at checkout or with your installation quote.</p></details>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="section stone">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">You may also like</p><h2>More in this range</h2></div></div>
+    <div class="grid" id="related"></div>
+  </div>
+</section>
+<div id="bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function page(){
+  const p = byId(qs.get('id')) || PRODUCTS[0];
+  const C = CATEGORIES.find(c => c.id === p.cat);
+  document.title = p.name + ' | Ecofire (concept)';
+  pimg.src = p.img; pimg.alt = p.name;
+  pbrand.textContent = p.brand; pname.textContent = p.name;
+  pprice.innerHTML = R(p.price) + (p.was ? ` <s>${R(p.was)}</s> <span class="tag Special" style="position:static;vertical-align:middle;margin-left:8px">Save ${R(p.was - p.price)}</span>` : '');
+  crumbs.innerHTML = `<a href="index.html">Home</a> / <a href="shop.html?cat=${C.id}">${C.name}</a>${p.sub ? ` / <a href="shop.html?cat=${C.id}&sub=${p.sub}">${SUBNAMES[p.sub]}</a>` : ''} / ${p.name}`;
+  bcart.onclick = () => addCart(p.id);
+  bquote.onclick = () => { addQuote(p.id); location.href = 'quote.html'; };
+  ficon.innerHTML = ICON.card.replace('<svg', '<svg width="28" height="28"');
+  ticks.innerHTML = ['Expert advice from our fire specialists','Professional installation available','Collect in Fourways or have it delivered'].map(t => `<li>${ICON.check}<span>${t}</span></li>`).join('');
+  desc.textContent = `The ${p.name} from ${p.brand}. ${C.blurb} Product details, specifications and dimensions for each model will be pulled from WooCommerce in the WordPress build.`;
+  related.innerHTML = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0,4).map(card).join('');
+}
+</script>
+</body>
+</html>

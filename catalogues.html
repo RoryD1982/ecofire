@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Catalogues | Ecofire (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="phead"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / Catalogues</div>
+  <h1 style="font-size:clamp(34px,4vw,54px)">Catalogues</h1>
+  <p>Page through the full Ecofire ranges, or download them to share with your architect or builder. Looking for prices? Every product is also in the <a href="shop.html" style="text-decoration:underline">online shop</a>.</p>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="cats3" id="catas"></div>
+  <div class="band" style="margin-top:56px">
+    <div><h2>Architect or designer?</h2><p>Get technical drawings, specification sheets and trade support for your projects.</p></div>
+    <div class="ctas"><a class="btn btn-dark" href="quote.html">Request trade info</a></div>
+  </div>
+</div></section>
+<div id="bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function page(){
+  catas.innerHTML = CATALOGUES.map(c => `<div class="cata"><div class="ph"><img src="${c.img}" alt=""></div><div class="bd"><p class="eyebrow">2026 range</p><h3>${c.name}</h3><p class="muted">${c.note}</p><div class="acts"><a class="btn btn-dark btn-sm" href="${c.url}" target="_blank" rel="noopener">View online</a><a class="btn btn-ghost btn-sm" href="${c.url}" target="_blank" rel="noopener">Download PDF</a><a class="btn btn-ember btn-sm" href="quote.html">Get a quote</a></div></div></div>`).join('');
+}
+</script>
+</body>
+</html>

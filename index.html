@@ -1,1 +1,127 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ecofire concept</title><p style="font-family:sans-serif;padding:40px">Ecofire website concept: coming shortly.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ecofire | Fireplaces, Braais & Firepits | Fourways Showroom (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+
+<section class="hero">
+  <img src="assets/img/showroom.jpg" alt="The new Ecofire showroom at Fourways Crossing">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--ember)">Now open · Shop 6B, Fourways Crossing</p>
+    <h1 style="margin-top:14px">Fireplaces, braais &amp; firepits, <em>supplied and installed.</em></h1>
+    <p class="lead">See our fires in person at the new Fourways showroom. Get expert advice, a free installed quote, and financing if you need it.</p>
+    <div class="ctas">
+      <a class="btn btn-ember" href="shop.html">Shop the range</a>
+      <a class="btn btn-line" style="color:#fff" href="quote.html">Get a free quote</a>
+    </div>
+    <div class="hero-badges">
+      <div><b>Free quotes</b>with installation</div>
+      <div><b>Financing</b>available</div>
+      <div><b>Top brands</b>in one showroom</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Shop by category</p><h2>What are you looking for?</h2></div>
+      <a class="btn btn-ghost" href="shop.html">View all products</a></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="section stone">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">On special now</p><h2>Godin &amp; Kratki wood stove specials</h2><p class="muted">Selected models while stock lasts. Buy online, or add them to a quote with installation.</p></div>
+      <a class="btn btn-dark" href="shop.html?cat=specials">See all specials</a></div>
+    <div class="grid" id="specials"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Why Ecofire</p><h2>From first idea to first fire</h2></div></div>
+    <div class="usps" id="usps"></div>
+  </div>
+</section>
+
+<section class="section dark">
+  <div class="wrap showroom">
+    <div class="pic"><img src="assets/img/showroom.jpg" alt="Inside the Ecofire showroom"></div>
+    <div>
+      <p class="eyebrow" style="color:var(--ember)">Visit us</p>
+      <h2 style="margin-top:12px">Our new, bigger showroom at Fourways Crossing</h2>
+      <p class="muted" style="margin-top:14px">Fire looks different in person. See the flames, feel the heat output and talk to a specialist about your space.</p>
+      <div class="addr" id="addr"></div>
+      <div class="hours" id="hours"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ember" id="dir" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-line" style="color:#fff" href="showroom.html">Book a visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Popular right now</p><h2>Braais, firepits &amp; pizza ovens</h2></div>
+      <a class="btn btn-ghost" href="shop.html?cat=braais">Shop braais</a></div>
+    <div class="grid" id="popular"></div>
+  </div>
+</section>
+
+<section class="section stone">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Catalogues</p><h2>Browse the full range</h2><p class="muted">Prefer to page through? Our catalogues live here, separate from the shop, with a one-click download.</p></div>
+      <a class="btn btn-ghost" href="catalogues.html">All catalogues</a></div>
+    <div class="cats3" id="catas"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow" style="text-align:center;margin-bottom:28px">Brands we supply &amp; install</p>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div><h2>Not sure what fits your space?</h2><p>Send us a few details or a photo of the room. We’ll recommend the right fire and quote it with installation.</p></div>
+      <div class="ctas"><a class="btn btn-dark" href="quote.html">Get a free quote</a><a class="btn btn-line" href="tel:+27105001624">Call 010 500 1624</a></div>
+    </div>
+  </div>
+</section>
+
+<div id="bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function page(){
+  document.getElementById('cats').innerHTML = CATEGORIES.map(c => `<a class="cat" href="shop.html?cat=${c.id}"><img src="${c.img}" alt=""><div class="in"><h3>${c.name}</h3><p>${c.blurb}</p><span class="go">Shop ${c.name.toLowerCase()} ${ICON.arrow}</span></div></a>`).join('');
+  document.getElementById('specials').innerHTML = PRODUCTS.filter(p => p.tag === 'Special').slice(0,4).map(card).join('');
+  document.getElementById('popular').innerHTML = ['pyro-wood-gas-combo-braai','classic-joe-grill-series-iii','slick-gas-firepit','fiamo-rosso'].map(byId).map(card).join('');
+  document.getElementById('usps').innerHTML = [
+    [ICON.flame,'Expert advice','Our specialists help you choose the right fuel, size and heat output for your room.'],
+    [ICON.tool,'Professional installation','Every quote can include installation, flueing and compliance by our installation team.'],
+    [ICON.card,'Financing available','Spread the cost of your fireplace or braai with flexible payment options.'],
+    [ICON.store,'See it burning','Visit our new Fourways Crossing showroom and see the fires working before you buy.']
+  ].map(u => `<div class="usp"><div class="ic">${u[0]}</div><h3>${u[1]}</h3><p>${u[2]}</p></div>`).join('');
+  document.getElementById('addr').innerHTML = ICON.pin + '<span>' + STORE.address + '</span>';
+  document.getElementById('hours').innerHTML = STORE.hours.map(h => `<span>${h[0]}</span><span>${h[1]}</span>`).join('');
+  document.getElementById('dir').href = STORE.maps;
+  document.getElementById('catas').innerHTML = CATALOGUES.map(c => `<div class="cata"><div class="ph"><img src="${c.img}" alt=""></div><div class="bd"><h3>${c.name}</h3><p class="muted">${c.note}</p><div class="acts"><a class="btn btn-dark btn-sm" href="${c.url}" target="_blank" rel="noopener">View catalogue</a><a class="btn btn-ghost btn-sm" href="catalogues.html">Download PDF</a></div></div></div>`).join('');
+  document.getElementById('brands').innerHTML = BRANDS.map(b => `<img src="${b.img}" alt="${b.name}" title="${b.name}">`).join('');
+}
+</script>
+</body>
+</html>

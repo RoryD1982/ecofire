@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shop | Ecofire (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="phead"><div class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <span id="crumb">Shop</span></div>
+  <h1 id="title" style="font-size:clamp(34px,4vw,54px)">All products</h1>
+  <p id="intro">Every product can be bought online or added to a quote with installation.</p>
+</div></section>
+<div class="wrap shop">
+  <aside class="filters" id="filters"></aside>
+  <div>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select id="sort" aria-label="Sort"><option value="pop">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+    </div>
+    <p class="muted" id="count" style="margin-bottom:14px;font-size:14px"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<div id="bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function page(){
+  const cat = qs.get('cat') || 'all', sub = qs.get('sub') || '';
+  const C = CATEGORIES.find(c => c.id === cat);
+  const link = (c, s) => `shop.html?cat=${c}${s ? '&sub=' + s : ''}`;
+  if (cat === 'specials') { title.textContent = 'Specials'; crumb.textContent = 'Specials'; intro.textContent = 'Godin and Kratki wood stoves on special while stock lasts.'; }
+  else if (C) { title.textContent = sub ? SUBNAMES[sub] : C.name; crumb.innerHTML = sub ? `<a href="${link(cat)}">${C.name}</a> / ${SUBNAMES[sub]}` : C.name; intro.textContent = C.blurb + ' Buy online, or add to a quote with installation.'; document.title = title.textContent + ' | Ecofire (concept)'; }
+  let list = PRODUCTS.filter(p => cat === 'all' || (cat === 'specials' ? p.tag === 'Special' : p.cat === cat) && (!sub || p.sub === sub));
+  const draw = () => {
+    const v = document.getElementById('sort').value; const l = [...list];
+    if (v === 'lo') l.sort((a,b) => a.price - b.price); if (v === 'hi') l.sort((a,b) => b.price - a.price);
+    grid.innerHTML = l.map(card).join(''); count.textContent = l.length + ' products';
+  };
+  document.getElementById('sort').onchange = draw; draw();
+  const n = f => PRODUCTS.filter(f).length;
+  filters.innerHTML = `<h4>Category</h4>
+    <a href="shop.html" class="${cat==='all'?'on':''}">All products <small>${PRODUCTS.length}</small></a>
+    ${CATEGORIES.map(c => `<a href="${link(c.id)}" class="${cat===c.id&&!sub?'on':''}">${c.name} <small>${n(p=>p.cat===c.id)}</small></a>`).join('')}
+    <a href="${link('specials')}" class="${cat==='specials'?'on':''}">Specials <small>${n(p=>p.tag==='Special')}</small></a>
+    ${C && C.subs.length ? `<h4>Type</h4>${C.subs.map(s => `<a href="${link(cat,s[0])}" class="${sub===s[0]?'on':''}">${s[1]} <small>${n(p=>p.sub===s[0])}</small></a>`).join('')}` : ''}
+    <div class="help"><b>Need help choosing?</b>Tell us about your space and we’ll recommend the right fire.<br><br><a class="btn btn-ember btn-sm" href="quote.html">Ask an expert</a></div>`;
+  chips.innerHTML = C ? [`<a class="chip ${!sub?'on':''}" href="${link(cat)}">All ${C.name.toLowerCase()}</a>`, ...C.subs.map(s => `<a class="chip ${sub===s[0]?'on':''}" href="${link(cat,s[0])}">${s[1]}</a>`)].join('')
+    : [`<a class="chip ${cat==='all'?'on':''}" href="shop.html">All</a>`, ...CATEGORIES.map(c => `<a class="chip" href="${link(c.id)}">${c.name}</a>`), `<a class="chip ${cat==='specials'?'on':''}" href="${link('specials')}">Specials</a>`].join('');
+}
+</script>
+</body>
+</html>

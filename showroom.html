@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Visit our showroom | Ecofire (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div id="top"></div>
+<section class="hero" style="min-height:440px">
+  <img src="assets/img/showroom.jpg" alt="Ecofire showroom">
+  <div class="wrap" style="padding-bottom:56px">
+    <div class="crumbs" style="color:#ddd"><a href="index.html">Home</a> / Visit us</div>
+    <h1 style="font-size:clamp(36px,4.6vw,60px)">Visit our new showroom</h1>
+    <p class="lead" style="margin-bottom:0">Shop 6B, Lower Level, Fourways Crossing. See the fires burning and talk to a specialist.</p>
+  </div>
+</section>
+<div class="wrap form-wrap">
+  <div>
+    <iframe class="map" loading="lazy" title="Map to Ecofire" src="https://www.google.com/maps?q=Fourways+Crossing+Shopping+Centre,+Fourways&z=16&output=embed"></iframe>
+    <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+      <a class="btn btn-ember" id="dir" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-ghost" href="tel:+27105001624">Call 010 500 1624</a>
+    </div>
+    <h3 style="margin-top:36px">Finding us</h3>
+    <p class="muted" style="margin-top:8px">Take Winnie Mandela Drive to Sunrise Boulevard and turn into Fourways Crossing. We’re on the lower level, Shop 6B, with parking right outside.</p>
+  </div>
+  <div class="form">
+    <p class="eyebrow">Book a visit</p>
+    <h2 style="font-size:30px;margin-top:8px">Get one-on-one time with a specialist</h2>
+    <form onsubmit="event.preventDefault();this.innerHTML='<h3 style=margin-top:20px>Thanks, we’ll confirm your visit shortly.</h3><p class=muted style=margin-top:8px>Our team will WhatsApp or call you to confirm the time.</p>'">
+      <div class="row"><div><label>Name</label><input required></div><div><label>Phone</label><input type="tel" required></div></div>
+      <div class="row"><div><label>Preferred day</label><input type="date" required></div><div><label>Time</label><select><option>Morning</option><option>Midday</option><option>Afternoon</option></select></div></div>
+      <label>I’m interested in</label>
+      <div class="seg"><label><input type="checkbox"><span>Fireplace</span></label><label><input type="checkbox"><span>Braai</span></label><label><input type="checkbox"><span>Firepit</span></label><label><input type="checkbox"><span>Pizza oven</span></label></div>
+      <button class="btn btn-ember btn-block" style="margin-top:22px">Book my visit</button>
+    </form>
+    <div class="side-card" style="margin-top:24px"><h3>Opening hours</h3><div class="hours" id="hours" style="margin-bottom:0"></div></div>
+  </div>
+</div>
+<div id="bottom"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function page(){ dir.href = STORE.maps; hours.innerHTML = STORE.hours.map(h => `<span>${h[0]}</span><span>${h[1]}</span>`).join(''); }
+</script>
+</body>
+</html>
